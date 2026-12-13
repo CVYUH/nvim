@@ -64,7 +64,6 @@ ln -s ~/code/cvyuh-systems/nvim/nvchad ~/.config/nvim
 | `nvim/nvchad/` | `~/.config/nvim` | symlink |
 | `nvim/rust-lsp/rust-analyzer` | *(none — found via PATH order)* | PATH |
 | `nvim/rust-lsp/rust-analyzer.toml` | `~/.config/rust-analyzer/rust-analyzer.toml` | symlink |
-| `nvim/rust-target/config.toml` | `<repo>/.cargo/config.toml` | symlink |
 | `nvim/rust-lsp/lspmux.service` | `~/.config/systemd/user/lspmux.service` | **copy — see below** (linux) |
 | `nvim/rust-lsp/com.cvyuh.lspmux.plist` | `~/Library/LaunchAgents/com.cvyuh.lspmux.plist` | **copy — see below** (macOS) |
 
@@ -250,13 +249,12 @@ that already caused one wrong "sharing is broken" conclusion.
   is read at server spawn, so a session already running picks it up.
 - ⚠️ **`linkedProjects` is REQUIRED — do not "simplify" it away.** An earlier version of this
   README claimed auto-discovery made it unnecessary. That is wrong and would cost you ~30GB: the
-  repo also contains `_inspirations/`, **12 vendored third-party Cargo workspaces** (kanidm, sqlx,
-  redis-rs, ldap3, scylla-cdc-rust, …). They are read-only reference and spin up if initiated, so
+  repo also contains `_inspirations/`, **vendored third-party Cargo workspaces**. They are read-only reference and spin up if initiated, so
   scanning from the repo root drags every one of them into the index. The explicit list is the only
   thing keeping them out.
   This is also why yesterday's `am`-keyed Claude instance sat at 1.40GB while nvim's repo-root one
   hit 9.81GB — nvim's list bounded it.
-  **`rust-analyzer.toml` in this directory is the single source for the list** (12 crates).
+  **`rust-analyzer.toml` in this directory is the single source for the list.**
   It exists because pinning everyone to the repo root means a Claude session — which sends no
   settings — could initialize the shared instance first and auto-discover; the user-level config
   makes the bound hold whoever wins that race, and also sets `files.excludeDirs` for
@@ -285,7 +283,7 @@ that already caused one wrong "sharing is broken" conclusion.
 - **`kill <analyzer_pid>` is a legitimate stopgap** — reclaims the RAM immediately, nothing fights
   back, cost is the next re-index.
 - **`[cargo] targetDir = true` in `rust-analyzer.toml` is load-bearing — do not drop it.** The repo
-  shares ONE `target/` across all crates (`nvim/rust-target/config.toml`, symlinked to
+  shares ONE `target/` across all crates (`crates/cargo/config.toml`, symlinked to
   `<repo>/.cargo/config.toml`), and one target dir means one build-dir lock. That setting gives the
   analyzer `target/rust-analyzer/` so its `cargo check` never blocks — or gets blocked by — the
   `cargo watch -x run` in the kind dev pods, which mount the same repo path.

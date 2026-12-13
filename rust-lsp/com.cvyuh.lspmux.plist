@@ -19,7 +19,7 @@
   systemd's `%h`, and ProgramArguments must be absolute — which would bake a
   $HOME into a versioned, shared file. A login shell resolves it at start
   instead, so this file carries nobody's home directory. Same rule as the
-  relative target-dir in nvim/rust-target/config.toml.
+  relative target-dir in crates/cargo/config.toml.
 -->
 <plist version="1.0">
 <dict>

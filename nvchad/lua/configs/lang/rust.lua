@@ -4,7 +4,7 @@
 -- debugger setup land here too (one place for all Rust tooling).
 --
 -- Why one analyzer for everything: cvyuh-systems holds a dozen separate Cargo
--- roots (cvyuh-libs is a workspace; the services are single-crate). The
+-- roots (crates and uem are workspaces; the rest are single-crate). The
 -- upstream rust_analyzer config detects per-crate workspace_root via
 -- `cargo metadata`, which spawns a fresh rust-analyzer per detected root —
 -- multiple instances at ~6–7 GB each. This setup:
@@ -28,8 +28,7 @@ local M = {}
 local CVYUH_ROOT = vim.fs.normalize(vim.fn.expand('~/code/cvyuh-systems'))
 
 -- The crate list is deliberately NOT auto-discovery: the repo also contains
--- _inspirations/ (12 vendored third-party workspaces — kanidm, sqlx, redis-rs,
--- ldap3, …) which are read-only reference and must never be indexed. Letting
+-- _inspirations/ (vendored third-party workspaces) which are read-only reference and must never be indexed. Letting
 -- rust-analyzer scan from the repo root would spin every one of them up.
 --
 -- SINGLE SOURCE: nvim/rust-lsp/rust-analyzer.toml. That file has to exist

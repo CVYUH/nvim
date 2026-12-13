@@ -173,7 +173,7 @@ def pin_root(body):
     # Diagnostic for the "first client defines the instance config" race: only
     # a client that announces linkedProjects bounds rust-analyzer to our crates.
     # One that does not will auto-discover, which sweeps in _inspirations/ --
-    # 12 vendored third-party workspaces that must never be indexed.
+    # vendored third-party workspaces that must never be indexed.
     opts = params.get("initializationOptions")
     has_linked = isinstance(opts, dict) and "linkedProjects" in json.dumps(opts)
     log("INIT  linkedProjects=%s" % ("yes" if has_linked else "NO"))

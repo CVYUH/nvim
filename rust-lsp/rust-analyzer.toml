@@ -15,8 +15,8 @@
 # runs once per instance, so whichever client connects FIRST defines the project
 # view for everyone. nvim sends linkedProjects; Claude Code sends nothing and
 # would fall back to auto-discovery from the repo root -- which sweeps in
-# _inspirations/, 12 vendored third-party workspaces (kanidm, sqlx, redis-rs,
-# ldap3, ...) that are read-only reference and must never be indexed.
+# _inspirations/, vendored third-party workspaces that are read-only reference
+# and must never be indexed.
 #
 # Declaring the crate list here makes the bound hold regardless of who wins that
 # race. Client-sent settings still take precedence, so nvim keeps working as-is.
@@ -43,31 +43,32 @@
 # to absolute paths.
 
 linkedProjects = [
-  "cvyuh-libs/Cargo.toml",
-  "fabrik1/Cargo.toml",
+  "crates/Cargo.toml",
+  "am/Cargo.toml",
+  "idm/Cargo.toml",
   "fabrik/Cargo.toml",
   "provision/Cargo.toml",
-  "scribe/Cargo.toml",
   "rna/Cargo.toml",
-  "arbiter/Cargo.toml",
-  "idm/Cargo.toml",
-  "am/Cargo.toml",
+  "admission/Cargo.toml",
   "interceptor/Cargo.toml",
-  "relay/Cargo.toml",
-  "replication/Cargo.toml",
+  "link/Cargo.toml",
+  "transport/Cargo.toml",
+  "vault/Cargo.toml",
+  "uem/Cargo.toml",
+  "xdr/Cargo.toml",
+  "aig/Cargo.toml",
+  "intel/Cargo.toml",
+  "harness/Cargo.toml",
   "pgdog/Cargo.toml",
   "pgwire-replication/Cargo.toml",
-  "link/Cargo.toml",
-  "harness/Cargo.toml",
 ]
 
 # Keep the analyzer's `cargo check` OFF the shared build-dir lock.
 #
-# ~/code/cvyuh-systems/.cargo/config.toml collapses all 12 crates onto one
-# target/ (was ~393GB across 12 trees). One target/ means one file lock, so
+# ~/code/cvyuh-systems/.cargo/config.toml (a link to crates/cargo/config.toml)
+# puts every crate on one target/. One target/ means one file lock, so
 # without this the analyzer's check would block — and be blocked by — the
-# `cargo watch -x run` in the fabrik1/fabrik dev pods, which mount the same
-# repo path. `targetDir = true` gives the analyzer target/rust-analyzer/,
+# `cargo watch -x run` in the dev pods, which mount the same repo path. `targetDir = true` gives the analyzer target/rust-analyzer/,
 # still inside the shared tree (so registry/deps are reused) but with its own
 # lock. Do not drop this while that config.toml exists.
 [cargo]
