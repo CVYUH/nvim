@@ -63,6 +63,13 @@ linkedProjects = [
   "pgwire-replication/Cargo.toml",
 ]
 
+# No `cargo check` on save. Every Claude Code session on the box shares this one
+# analyzer, and each edit it saves set off a check of every linked project: on
+# 2026-12-18 that ran ~14 checks beside dev-a's warm and the teammates' builds,
+# load 290 on 16 cores. Types, navigation and the analyzer's own diagnostics stay;
+# compile errors come from each agent's own build and clippy.
+checkOnSave = false
+
 # Keep the analyzer's `cargo check` OFF the shared build-dir lock.
 #
 # ~/code/cvyuh-systems/.cargo/config.toml (a link to crates/cargo/config.toml)
